@@ -126,6 +126,7 @@ void switch_wait(unsigned char n, unsigned char lvl)
 //  INTERRUPT SERVICE ROUTINES
 //-----------------------------------------------------------------------------
 
+/*
 void __attribute__((interrupt(SWITCH_VECTOR))) isr_port(void)
 {
     switch(SWITCH_IV)
@@ -135,6 +136,7 @@ void __attribute__((interrupt(SWITCH_VECTOR))) isr_port(void)
         default: break;
     }
 }
+*/
 //-----------------------------------------------------------------------------
 //  END OF CODE
 //-----------------------------------------------------------------------------

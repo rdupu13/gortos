@@ -33,7 +33,7 @@
 #include "devices/ioexp.h"
 #include "devices/lcd.h"
 //#include "devices/mmm.h"
-//#include "devices/rot.h"
+#include "devices/rot.h"
 #include "devices/rtc.h"
 #include "devices/temp.h"
 
@@ -99,6 +99,7 @@ void gsys_init(void)
     // intialize digital i/o
     led_init();
     switch_init(0, 0);
+    rot_init();
     // ----------------------------------------------------
 
     // KERNEL -----------------------------------------------------------------
@@ -413,7 +414,9 @@ void update_lcd(void)
         period_str[2] = raw_period_str[1];
     }
     helloworld(period_str);
-    helloworld("      \n");
+    helloworld(" ");
+    helloworld(hex((unsigned int) rot_val));
+    helloworld("\n");
     // ----------------------------------------------------
 
     // row 3: temperature reading in celsius --------------
@@ -514,6 +517,16 @@ void switch_1_pressed(void)
 {
     patterns_next();
     rtc_display_next();
+}
+
+/**
+ * @brief 
+ * 
+ * @return 
+ */
+void rot_pressed(void)
+{
+
 }
 //-----------------------------------------------------------------------------
 //  END OF CODE

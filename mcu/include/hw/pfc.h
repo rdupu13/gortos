@@ -36,9 +36,9 @@
 /*-------------------------------------
 MSP430FR2153 PIN ASSIGNMENTS
 LHS:
-1)  P3.2 = 
-2)  P3.1 = 
-3)  P3.0 = 
+1)  P3.2 = ROTA
+2)  P3.1 = ROTB
+3)  P3.0 = ROTSW
 4)  P1.3 = 
 5)  P1.2 = LEDSTICK
 6)  P1.1 = LED_TEST0
@@ -215,6 +215,34 @@ RHS:
 // dac (spi) --------------------------
 #define DAC_MCP4801
 #define DAC_SPI_CS      1
+// ------------------------------------
+
+// rot --------------------------------
+#define ROTA_DIR        P3DIR
+#define ROTA_REN        P3REN
+#define ROTA_OUT        P3OUT
+#define ROTA_IN         P3IN
+#define ROTA_IES        P3IES
+#define ROTA_IFG        P3IFG
+#define ROTA_IE         P3IE
+#define ROTA_PIN        BIT2
+#define ROTA_IV_VAL     0x06
+
+#define ROTB_DIR        P3DIR
+#define ROTB_REN        P3REN
+#define ROTB_OUT        P3OUT
+#define ROTB_IN         P3IN
+#define ROTB_PIN        BIT1
+
+#define ROTSW_DIR       P3DIR
+#define ROTSW_REN       P3REN
+#define ROTSW_OUT       P3OUT
+#define ROTSW_IN        P3IN
+#define ROTSW_IES       P3IES
+#define ROTSW_IFG       P3IFG
+#define ROTSW_IE        P3IE
+#define ROTSW_PIN       BIT0
+#define ROTSW_IV_VAL    0x02
 // ------------------------------------
 
 // --------------------------------------------------------

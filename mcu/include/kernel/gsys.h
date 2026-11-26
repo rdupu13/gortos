@@ -88,6 +88,8 @@ void fcnt_update(unsigned int fcnt);
 // switch
 void switch_0_pressed(void);
 void switch_1_pressed(void);
+// rot
+void rot_pressed(void);
 // --------------------------------------------------------
 
 
