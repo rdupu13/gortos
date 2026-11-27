@@ -40,6 +40,8 @@ void rot_set(
     unsigned char range
 );
 
+void rot_cw(void);
+void rot_ccw(void);
 
 #endif
 //-----------------------------------------------------------------------------

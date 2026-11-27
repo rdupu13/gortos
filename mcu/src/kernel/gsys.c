@@ -41,7 +41,7 @@
 //#include "kernel/gfs.h"
 #include "kernel/gio.h"
 #include "kernel/gstr.h"
-//#include "kernel/menu.h"
+#include "kernel/menu.h"
 
 
 //-----------------------------------------------------------------------------
@@ -55,10 +55,6 @@ volatile unsigned char gblks_data[BLK_ALLOC_NUM][BLK_SIZE];
 
 unsigned int cur_fcnt;
 int cur_temp;
-unsigned int cur_speed;
-
-char period_str[] = "0.0 s";
-char temp_str[] = "00.0\xDF";
 
 
 //-----------------------------------------------------------------------------
@@ -145,6 +141,7 @@ void gsys_init(void)
     glear();
     gout = 0;
     
+    menu_init(); // lcd, rot, dial, temp, rtc
     //gfs_init(); // mmm
     
     // initialize gort blocks
@@ -185,33 +182,12 @@ void gsys_update(void)
     // do every 0.125 s:
     cur_temp = temp_analog_avg(0);
     pot_set_speed(1);
-    
-    // proof i'm not crazy:
-    //helloworld(uint_to_dec(adc_read(0)));
-    //helloworld("    ");
-    //helloworld(uint_to_dec(cur_temp));
-    //helloworld("\n");
 
     // do every 0.25 s:
-    if ((timer_fcnt & 1) == 0)
-    {
+    if ((timer_fcnt & 1) == 0) {
         rtc_get();
-        update_lcd();
+        menu_update();
     }
-
-    /*
-    // do every 0.5 s:
-    if ((timer_fcnt & 3) == 0)
-    {
-        
-    }
-
-    // do every 1 s:
-    if ((timer_fcnt & 4) == 0)
-    {
-        
-    }
-    */
 }
 
 /**
@@ -381,74 +357,7 @@ void pot_set_speed(unsigned char adc_ch)
     timer_ccr_set(0, 0, ccr_val);
 }
 
-/**
- * 
- */
-void update_lcd(void)
-{
-    lcd_contrast_set(lcd_contrast);
 
-    gout = 1; // --------------------------------------------------------------
-    ghome();
-    
-    // row 1: current pattern name ------------------------
-    helloworld("\x01\x02\x03 ");
-    helloworld(cur_pattern_name);
-
-    // TODO: fix how this renders:
-    //for (int i = 0; i < (15 - gstr_len(cur_pattern_name)); i++) {
-    //    helloworld(" ");
-    //}
-    
-    helloworld("\n");
-    // ----------------------------------------------------
-
-    // row 2: led patterns + heartbeat period -------------
-    helloworld("Period = ");
-    char *raw_period_str = uint_to_dec(pot_get(1));
-    if (gstr_len(raw_period_str) < 3) {
-        period_str[0] = '0';
-        period_str[2] = raw_period_str[0];
-    } else {
-        period_str[0] = raw_period_str[0];
-        period_str[2] = raw_period_str[1];
-    }
-    helloworld(period_str);
-    helloworld(" ");
-    helloworld(hex((unsigned int) rot_val));
-    helloworld("\n");
-    // ----------------------------------------------------
-
-    // row 3: temperature reading in celsius --------------
-    char *raw_temp_str = uint_to_dec(cur_temp);
-    if (gstr_len(raw_temp_str) < 3) {
-        temp_str[0] = '0';
-        temp_str[1] = raw_temp_str[0];
-        temp_str[3] = raw_temp_str[1];
-    } else {
-        temp_str[0] = raw_temp_str[0];
-        temp_str[1] = raw_temp_str[1];
-        temp_str[3] = raw_temp_str[2];
-    }
-    helloworld(temp_str);
-    helloworld("C       ");
-
-    // temperature averaging window size
-    helloworld("N = ");
-    char *dec_window_size = uint_to_dec(window_size);
-    if (gstr_len(dec_window_size) < 2) {
-        helloworld("0"); // stupid required leading zero
-    }
-    helloworld(dec_window_size);
-    helloworld("\n");
-    // ----------------------------------------------------
-
-    // row 4: print system time ---------------------------
-    print_systime();
-    // ----------------------------------------------------
-
-    gout = 0; // --------------------------------------------------------------
-}
 // --------------------------------------------------------
 
 
@@ -526,7 +435,7 @@ void switch_1_pressed(void)
  */
 void rot_pressed(void)
 {
-
+    menu_pressed();
 }
 //-----------------------------------------------------------------------------
 //  END OF CODE

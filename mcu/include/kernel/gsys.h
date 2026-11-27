@@ -65,6 +65,8 @@ typedef struct
 gtime_t;
 // --------------------------------------------------------
 
+extern int cur_temp;
+
 void gsys_init(void); // initialize gort system
 void gsys_update(void); // update gort system
 
@@ -77,9 +79,6 @@ void print_systime(void); // write current gort system time to gout
 // led
 void blinky(unsigned char led, unsigned int delay); // blink a test led
 void ledbar_sel(unsigned char sel);                 // select current thing displayed on ledbar
-
-// lcd
-void update_lcd(void);
 
 // interrupt service routines (for drivers only): ---------
 // timer

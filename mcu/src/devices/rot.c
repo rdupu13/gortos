@@ -15,9 +15,6 @@
 
 #include "devices/rot.h"
 
-// kernel
-#include "kernel/gsys.h"
-
 // hardware
 #include "hw/pfc.h"
 
@@ -34,9 +31,6 @@ unsigned char rot_range;
 //-----------------------------------------------------------------------------
 //  FUNCTIONS
 //-----------------------------------------------------------------------------
-
-void rot_cw(void);
-void rot_ccw(void);
 
 /**
  * @brief initialize rotary encoder
@@ -127,26 +121,6 @@ void rot_ccw(void)
         if (rot_val == 0xFF) {
             rot_val = 0;
         }
-    }
-}
-
-void __attribute__((interrupt(PORT3_VECTOR))) isr_port3(void)
-{
-    switch(P3IV)
-    {
-        case SWITCH0_IV_VAL: switch_0_pressed(); break;
-        case SWITCH1_IV_VAL: switch_1_pressed(); break;
-        case ROTA_IV_VAL:
-            if ((ROTB_IN & ROTB_PIN) != 0) {
-                // clockwise rotation
-                rot_cw();
-            } else {
-                // counterclockwise rotation
-                rot_ccw();
-            }
-            break;
-        case ROTSW_IV_VAL: rot_pressed(); break;
-        default: break;
     }
 }
 //-----------------------------------------------------------------------------
