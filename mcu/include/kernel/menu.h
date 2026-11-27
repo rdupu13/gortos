@@ -26,7 +26,14 @@
 //  MACROS
 //-----------------------------------------------------------------------------
 
-#define NUM_MENUS       2
+#define NUM_MENUS           2
+
+#define TWIN_INDEX          37
+#define LCDC_INDEX          58
+#define LCDCRON_INDEX       90
+#define LCDCROFF_INDEX      94
+#define LCDCRBKON_INDEX     110
+#define LCDCRBKOFF_INDEX    114
 
 //-----------------------------------------------------------------------------
 //  FUNCTION PROTOTYPES

@@ -19,6 +19,7 @@
 #include "devices/dial.h"
 #include "devices/lcd.h"
 #include "devices/rot.h"
+#include "devices/rtc.h"
 #include "devices/temp.h"
 
 // drivers
@@ -39,17 +40,17 @@ unsigned char cur_opt;
 
 char menu_main_txt[] = 
 "\
-Main Screen        \0\
+\x02                  \0\
 Window Size        \0\
 LCD Contrast       \0\
 RTC Settings       \0\
-Cursor    \x01on  off \0\
-Blink     \x01on  off \
+Cursor     on \x01off \0\
+Blink      on \x01off \
 ";
 
 char menu_rtc_txt[] = 
 "\
-Main Screen        \0\
+\x02                  \0\
 Year               \0\
 Month              \0\
 Date               \0\
@@ -67,6 +68,7 @@ char temp_str[] = "00.0\xDF";
 //-----------------------------------------------------------------------------
 
 void menu_print_row(unsigned int row);
+void menu_num_input(void);
 
 
 /**
@@ -87,17 +89,49 @@ void menu_init(void)
  */
 void menu_update(void)
 {
-    lcd_contrast_set(lcd_contrast);
+    char *dec_window_size;
 
+    lcd_contrast_set(lcd_contrast);
+    lcd_cursor_show(lcd_cursor_on);
+    lcd_cursor_blink(lcd_cursor_blink_on);
+    
     if (cur_opt != rot_val) {
         cur_opt = rot_val;
     }
 
-    gout = 1;
-    ghome();
-    
-    unsigned char os;
-    unsigned char n;
+    // write in current values ----------------------------
+    // temperature window size
+    dec_window_size = uint_to_dec(window_size);
+    if (gstr_len(dec_window_size) < 2) {
+        menu_main_txt[TWIN_INDEX] = '0';
+        menu_main_txt[TWIN_INDEX + 1] = dec_window_size[0];
+    } else {
+        menu_main_txt[TWIN_INDEX] = dec_window_size[0];
+        menu_main_txt[TWIN_INDEX + 1] = dec_window_size[1];
+    }
+    // lcd contrast
+    menu_main_txt[LCDC_INDEX] = *uint_to_dec(lcd_contrast);
+    // lcd cursor
+    if (lcd_cursor_on) {
+        menu_main_txt[LCDCRON_INDEX] = '\x01';
+        menu_main_txt[LCDCROFF_INDEX] = ' ';
+    } else {
+        menu_main_txt[LCDCRON_INDEX] = ' ';
+        menu_main_txt[LCDCROFF_INDEX] = '\x01';
+    }
+    // lcd cursor blink
+    if (lcd_cursor_blink_on) {
+        menu_main_txt[LCDCRBKON_INDEX] = '\x01';
+        menu_main_txt[LCDCRBKOFF_INDEX] = ' ';
+    } else {
+        menu_main_txt[LCDCRBKON_INDEX] = ' ';
+        menu_main_txt[LCDCRBKOFF_INDEX] = '\x01';
+    }
+    //TODO: rtc date/time
+    // ----------------------------------------------------
+
+    // scroll through menu if length >4
+    unsigned char os, n;
     if (cur_opt >= NUM_LINES) {
         os = cur_opt - NUM_LINES + 1;
         n = cur_opt + 1;
@@ -106,10 +140,12 @@ void menu_update(void)
         n = NUM_LINES;
     }
 
+    // print visible rows
+    gout = 1;
+    ghome();
     for (unsigned char r = os; r < n; r++) {
         menu_print_row(r);
     }
-
     gout = 0;
 }
 
@@ -154,11 +190,11 @@ void menu_pressed(void)
         switch (cur_opt)
         {
             case 0: menu_sel(0); break;
-            case 1: break; // TODO: get input from dial for window size
+            case 1: menu_num_input(); break;
             case 2: break; // TODO: get input from dial for lcd contrast
             case 3: menu_sel(2); break;
-            case 4: break; // TODO: lcd cursor on/off
-            case 5: break; // TODO: lcd cursor blink
+            case 4: lcd_cursor_on ^= 1; break;
+            case 5: lcd_cursor_blink_on ^= 1; break;
             default: break;
         }
         break;
@@ -190,8 +226,6 @@ void menu_pressed(void)
  */
 void menu_print_row(unsigned int row)
 {
-    char *raw_menu_row;
-
     char *raw_temp_str;
     char *dec_window_size;
 
@@ -204,7 +238,7 @@ void menu_print_row(unsigned int row)
             case 0:
             helloworld("\x01\x02\x03 ");
             helloworld(cur_pattern_name); // TODO: fix how this renders
-            helloworld("\n");
+            helloworld("      \n");
             break;
             // ----------------------------------------------------
 
@@ -265,9 +299,7 @@ void menu_print_row(unsigned int row)
         } else {
             helloworld(" ");
         }
-        raw_menu_row = (char *) (menu_main_txt + ((row << 4) + (row << 2)));
-        // TODO: write in values?
-        helloworld(raw_menu_row);
+        helloworld((char *) (menu_main_txt + ((row << 4) + (row << 2))));
         break;
 
         case 2:
@@ -276,13 +308,23 @@ void menu_print_row(unsigned int row)
         } else {
             helloworld(" ");
         }
-        raw_menu_row = (char *) (menu_rtc_txt + ((row << 4) + (row << 2)));
-        // TODO: write in values?
-        helloworld(raw_menu_row);
+        helloworld((char *) (menu_rtc_txt + ((row << 4) + (row << 2))));
         break;
 
         default: break;
     }
+}
+
+/**
+ * @brief 
+ * 
+ * @param 
+ * 
+ * @return none
+ */
+void menu_num_input(void)
+{
+    
 }
 //-----------------------------------------------------------------------------
 //  END OF CODE

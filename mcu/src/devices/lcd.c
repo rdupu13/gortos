@@ -35,6 +35,8 @@ unsigned char lcd_col;
 unsigned char lcd_line_addr[NUM_LINES] = {0x00, 0x40, 0x14, 0x54};
 
 unsigned char lcd_contrast;
+unsigned char lcd_cursor_on;
+unsigned char lcd_cursor_blink_on;
 
 unsigned char smile_char[] =
 {
@@ -203,8 +205,14 @@ int lcd_cursor_show(unsigned char state)
     int ret;
     switch(state)
     {
-        case 1: ret = lcd_write_byte(0x0F, 0); break;
-        case 0: ret = lcd_write_byte(0x0C, 0); break;
+        case 1:
+            ret = lcd_write_byte(0x0F, 0);
+            lcd_cursor_on = 1;
+            break;
+        case 0:
+            ret = lcd_write_byte(0x0C, 0);
+            lcd_cursor_on = 0;
+            break;
         default: ret = -1; break;
     }
     return ret;
@@ -222,8 +230,14 @@ int lcd_cursor_blink(unsigned char state)
     int ret;
     switch(state)
     {
-        case 1: ret = lcd_write_byte(0x0F, 0); break;
-        case 0: ret = lcd_write_byte(0x0E, 0); break;
+        case 1:
+            ret = lcd_write_byte(0x0F, 0);
+            lcd_cursor_blink_on = 1;
+            break;
+        case 0:
+            ret = lcd_write_byte(0x0E, 0);
+            lcd_cursor_blink_on = 0;
+            break;
         default: ret = -1; break;
     }
     return ret;

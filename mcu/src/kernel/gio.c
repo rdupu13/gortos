@@ -54,7 +54,7 @@ int helloworld(char *arr)
         case 0:
             // uart
             // TODO: handle errors
-            uart_tx(
+            status = uart_tx(
                 (unsigned char *) arr,
                 gstr_len(arr)
             );
@@ -62,7 +62,7 @@ int helloworld(char *arr)
         
         case 1:
             // lcd
-            lcd_write(arr);
+            status = lcd_write(arr);
             break;
         
         default:

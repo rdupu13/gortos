@@ -155,7 +155,7 @@ int main_gsh(void)
         {
             // temp ---------------------------------------
             helloworld("temperature = ");
-            helloworld(uint_to_dec(window_size));
+            helloworld(uint_to_dec(cur_temp));
             helloworld("\n");
             helloworld("averaging window size = ");
             helloworld(uint_to_dec(window_size));
@@ -211,6 +211,13 @@ int main_gsh(void)
             // --------------------------------------------
         }
         
+        // update things ----------------------------------
+        // TODO: instead call gsys_update continuously while waiting for input
+        cur_temp = temp_analog_avg(0);
+        pot_set_speed(1);
+        rtc_get();
+        menu_update();
+        // ------------------------------------------------
 
         // ------------------------------------------------
     }
