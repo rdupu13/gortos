@@ -40,10 +40,7 @@ void menu_init(void);
 
 void menu_update(void);
 void menu_sel(unsigned char sel);
-
 void menu_pressed(void);
-void menu_cw(void);
-void menu_ccw(void);
 
 #endif
 //-----------------------------------------------------------------------------

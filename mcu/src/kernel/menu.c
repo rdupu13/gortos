@@ -37,12 +37,25 @@
 unsigned char cur_menu;
 unsigned char cur_opt;
 
-char menu_txt[] = 
+char menu_main_txt[] = 
 "\
-Previous screen    \0\
-Submenu            \0\
-Entry           XXX\0\
-Toggle    [on] off \
+Main Screen        \0\
+Window Size        \0\
+LCD Contrast       \0\
+RTC Settings       \0\
+Cursor    \x01on  off \0\
+Blink     \x01on  off \
+";
+
+char menu_rtc_txt[] = 
+"\
+Main Screen        \0\
+Year               \0\
+Month              \0\
+Date               \0\
+Hour               \0\
+Minute             \0\
+Second             \
 ";
 
 char period_str[] = "0.0 s";
@@ -53,7 +66,7 @@ char temp_str[] = "00.0\xDF";
 //  FUNCTIONS
 //-----------------------------------------------------------------------------
 
-void menu_print_row(unsigned char row);
+void menu_print_row(unsigned int row);
 
 
 /**
@@ -64,6 +77,7 @@ void menu_print_row(unsigned char row);
 void menu_init(void)
 {
     menu_sel(0);
+    menu_update();
 }
 
 /**
@@ -82,15 +96,99 @@ void menu_update(void)
     gout = 1;
     ghome();
     
-    unsigned char r;
-    for (r = 0; r < NUM_LINES; r++) {
+    unsigned char os;
+    unsigned char n;
+    if (cur_opt >= NUM_LINES) {
+        os = cur_opt - NUM_LINES + 1;
+        n = cur_opt + 1;
+    } else {
+        os = 0;
+        n = NUM_LINES;
+    }
+
+    for (unsigned char r = os; r < n; r++) {
         menu_print_row(r);
     }
 
     gout = 0;
 }
 
-void menu_print_row(unsigned char row)
+/**
+ * @brief 
+ * 
+ * @return 
+ */
+void menu_sel(unsigned char sel)
+{
+    if (sel > NUM_MENUS) {
+        sel = NUM_MENUS;
+    }
+    
+    switch (sel) {
+        case 0: rot_set(0, 1); break;
+        case 1: rot_set(0, 6); break;
+        case 2: rot_set(0, 7); break;
+        default: break;
+    }
+
+    cur_opt = 0;
+    cur_menu = sel;
+}
+
+/**
+ * @brief 
+ * 
+ * @return 
+ */
+void menu_pressed(void)
+{
+    switch (cur_menu)
+    {
+        // main screen
+        case 0:
+        menu_sel(1);
+        break;
+        
+        // main menu
+        case 1:
+        switch (cur_opt)
+        {
+            case 0: menu_sel(0); break;
+            case 1: break; // TODO: get input from dial for window size
+            case 2: break; // TODO: get input from dial for lcd contrast
+            case 3: menu_sel(2); break;
+            case 4: break; // TODO: lcd cursor on/off
+            case 5: break; // TODO: lcd cursor blink
+            default: break;
+        }
+        break;
+
+        // rtc settings
+        case 2:
+        switch (cur_opt)
+        {
+            case 0: menu_sel(1); break;
+            case 1: break; // TODO: get input from dial for year
+            case 2: break; // TODO: get input from dial for month
+            case 3: break; // TODO: get input from dial for date
+            case 4: break; // TODO: get input from dial for hour
+            case 5: break; // TODO: get input from dial for minute
+            case 6: break; // TODO: get input from dial for second
+            default: break;
+        }
+        break;
+        default: break;
+    }
+}
+
+/**
+ * @brief
+ * 
+ * @param 
+ * 
+ * @return none
+ */
+void menu_print_row(unsigned int row)
 {
     char *raw_menu_row;
 
@@ -99,16 +197,6 @@ void menu_print_row(unsigned char row)
 
     switch (cur_menu)
     {
-        case 1:
-        if (cur_opt == row) {
-            helloworld("\x03");
-        } else {
-            helloworld(" ");
-        }
-        raw_menu_row = (char *) (menu_txt + ((row << 4) + (row << 2)));
-        helloworld(raw_menu_row);
-        break;
-
         case 0:
         switch (row)
         {    
@@ -170,61 +258,31 @@ void menu_print_row(unsigned char row)
             default: break;
         }
         break;
+        
+        case 1:
+        if (cur_opt == row) {
+            helloworld("\x03");
+        } else {
+            helloworld(" ");
+        }
+        raw_menu_row = (char *) (menu_main_txt + ((row << 4) + (row << 2)));
+        // TODO: write in values?
+        helloworld(raw_menu_row);
+        break;
+
+        case 2:
+        if (cur_opt == row) {
+            helloworld("\x03");
+        } else {
+            helloworld(" ");
+        }
+        raw_menu_row = (char *) (menu_rtc_txt + ((row << 4) + (row << 2)));
+        // TODO: write in values?
+        helloworld(raw_menu_row);
+        break;
+
         default: break;
     }
-}
-
-/**
- * @brief 
- * 
- * @return 
- */
-void menu_sel(unsigned char sel)
-{
-    cur_opt = 0;;
-    rot_set(0, 4);
-
-    if (sel > NUM_MENUS) {
-        sel = NUM_MENUS;
-    }
-
-    cur_menu = sel;
-    menu_update();
-    //switch (sel){
-    //    case 0: break;
-    //    case 1: break;
-    //    default: break;
-    //}
-}
-
-/**
- * @brief 
- * 
- * @return 
- */
-void menu_pressed(void)
-{
-    cur_menu ^= 1;
-}
-
-/**
- * @brief 
- * 
- * @return 
- */
-void menu_cw(void)
-{
-
-}
-
-/**
- * @brief 
- * 
- * @return 
- */
-void menu_ccw(void)
-{
-
 }
 //-----------------------------------------------------------------------------
 //  END OF CODE
