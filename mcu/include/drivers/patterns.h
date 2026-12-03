@@ -70,12 +70,12 @@
 #define PATTERN4_INIT   0x0001
 #define PATTERN5_INIT   FILLR0
 
-#define PATTERN0_NAME   "Toggle"
-#define PATTERN1_NAME   "Up Counter"
-#define PATTERN2_NAME   "In-Out"
+#define PATTERN0_NAME   "Toggle      "
+#define PATTERN1_NAME   "Up Counter  "
+#define PATTERN2_NAME   "In-Out      "
 #define PATTERN3_NAME   "Down Counter"
-#define PATTERN4_NAME   "Rotate Left"
-#define PATTERN5_NAME   "Fill Right"
+#define PATTERN4_NAME   "Rotate Left "
+#define PATTERN5_NAME   "Fill Right  "
 
 
 //-----------------------------------------------------------------------------

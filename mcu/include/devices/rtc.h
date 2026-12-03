@@ -67,6 +67,14 @@
 extern volatile unsigned char *rtc_display; // register currently being displayed
 extern unsigned char rtc_display_num;
 
+extern unsigned char rtc_second;
+extern unsigned char rtc_minute;
+extern unsigned char rtc_hour;
+extern unsigned char rtc_weekday;
+extern unsigned char rtc_date;
+extern unsigned char rtc_month;
+extern unsigned char rtc_year;
+
 int rtc_init(void);     // initialize rtc
 
 int rtc_start(void);    // start rtc
