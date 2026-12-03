@@ -56,6 +56,10 @@
 docs/datasheets/
 docs/dwg/
 
+# photodump
+docs/assets/photo/new
+docs/assets/photo/old
+
 # other build & debugging artifacts
 diff.txt
 ram.*
