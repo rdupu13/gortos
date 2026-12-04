@@ -29,8 +29,6 @@ COPROC_SRCDIR = mcu/coproc
 
 EXCLUDE = 	mcu/src/kernel/gfs.c \
 			mcu/include/kernel/gfs.h \
-			mcu/src/devices/dial.c \
-			mcu/include/devices/dial.h \
 			mcu/src/devices/mmm.c \
 			mcu/include/devices/mmm.h
 # -------------------------------------

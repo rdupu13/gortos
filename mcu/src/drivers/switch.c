@@ -129,12 +129,10 @@ void switch_wait(unsigned char n, unsigned char lvl)
 //  INTERRUPT SERVICE ROUTINES
 //-----------------------------------------------------------------------------
 
-// TODO: this is board config specific, fix
-void __attribute__((interrupt(PORT3_VECTOR))) isr_port3(void)
+void __attribute__((interrupt(SWITCH_VECTOR))) isr_switch(void)
 {
-    switch(P3IV)
+    switch(SWITCH_IV)
     {
-        // TODO: fix all this damn switch bounce
         case SWITCH0_IV_VAL: switch_0_pressed(); break;
         case SWITCH1_IV_VAL: switch_1_pressed(); break;
         case ROTA_IV_VAL:

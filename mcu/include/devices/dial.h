@@ -26,13 +26,22 @@
 //  MACROS
 //-----------------------------------------------------------------------------
 
+#define DIAL_BUF_LEN 16
+
 
 //-----------------------------------------------------------------------------
 //  FUNCTION PROTOTYPES
 //-----------------------------------------------------------------------------
 
+extern unsigned char dial_pressed;
+extern char dial_buf[DIAL_BUF_LEN + 1];
+
 void dial_init(void); // initialize dial
 
+void dial_on(void);
+void dial_off(void);
+
+char *dial_read(void);
 
 #endif
 //-----------------------------------------------------------------------------

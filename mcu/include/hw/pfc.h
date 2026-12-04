@@ -39,7 +39,7 @@ LHS:
 1)  P3.2 = ROTA
 2)  P3.1 = ROTB
 3)  P3.0 = ROTSW
-4)  P1.3 = 
+4)  P1.3 = DIAL_PRESS
 5)  P1.2 = LEDSTICK
 6)  P1.1 = LED_TEST0
 7)  P1.0 = LED_HEARTBEAT
@@ -61,7 +61,7 @@ RHS:
 37) P5.0 = ADC_CH0
 36) P5.1 = ADC_CH1
 35) P3.4 = 
-34) P3.5 = 
+34) P3.5 = SPI_CS1
 33) P3.6 = SWITCH1
 32) P3.7 = SWITCH0
 31) P1.4 = SPI_CS0
@@ -90,7 +90,6 @@ RHS:
 #define ADC_CH1_SEL1    P5SEL1
 #define ADC_CH1_PIN     BIT1
 #define ADC_CH1_INCH    ADCINCH_9
-// TODO: peripheral base addr
 // --------------------------------------------------------
 
 // i2c ----------------------------------------------------
@@ -98,8 +97,6 @@ RHS:
 
 #define I2C_SEL0        P4SEL0
 #define I2C_PINS        BIT6 | BIT7
-
-// TODO: peripheral base addr
 
 // i2c bb -----------------------------
 #define I2CBB_PORT      P4OUT
@@ -133,7 +130,6 @@ RHS:
 // --------------------------------------------------------
 
 // spi ----------------------------------------------------
-// TODO: peripheral base addr
 #define SPI_VECTOR      EUSCI_A0_VECTOR
 #define SPI_SEL0        P1SEL0
 #define SPI_PINS        BIT5 | BIT6 | BIT7 // 3-pin mode
@@ -152,11 +148,9 @@ RHS:
 // --------------------------------------------------------
 
 // switch -------------------------------------------------
-// TODO: peripheral base addr
 #define SWITCH_VECTOR   PORT3_VECTOR
 #define SWITCH_IV       P3IV
 
-// TODO: peripheral base addr
 #define SWITCH0_DIR     P3DIR
 #define SWITCH0_REN     P3REN
 #define SWITCH0_OUT     P3OUT
@@ -167,7 +161,6 @@ RHS:
 #define SWITCH0_PIN     BIT7
 #define SWITCH0_IV_VAL  0x10
 
-// TODO: peripheral base addr
 #define SWITCH1_DIR     P3DIR
 #define SWITCH1_REN     P3REN
 #define SWITCH1_OUT     P3OUT
@@ -183,7 +176,6 @@ RHS:
 // --------------------------------------------------------
 
 // uart ---------------------------------------------------
-// TODO: peripheral base addr
 #define UART_VECTOR     EUSCI_A1_VECTOR
 #define UART_SEL0       P4SEL0
 #define UART_PINS       BIT2 | BIT3
@@ -245,6 +237,20 @@ RHS:
 #define ROTSW_IV_VAL    0x02
 // ------------------------------------
 
+// dial mcu ---------------------------
+#define DIAL_SLAVE_ADDR     0x48
+
+#define DIAL_PRESS_DIR      P1DIR
+#define DIAL_PRESS_REN      P1REN
+#define DIAL_PRESS_OUT      P1OUT
+#define DIAL_PRESS_IES      P1IES
+#define DIAL_PRESS_IE       P1IE
+#define DIAL_PRESS_IFG      P1IFG
+#define DIAL_PRESS_VECTOR   PORT1_VECTOR
+#define DIAL_PRESS_IV       P1IV
+#define DIAL_PRESS_PIN      BIT3
+#define DIAL_PRESS_IV_VAL   0x08
+// ------------------------------------
 // --------------------------------------------------------
 
 //-----------------------------------------------------------------------------

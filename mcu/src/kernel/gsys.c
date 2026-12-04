@@ -29,7 +29,7 @@
 #include "drivers/uart.h"
 
 // devices
-//#include "devices/dial.h"
+#include "devices/dial.h"
 #include "devices/ioexp.h"
 #include "devices/lcd.h"
 //#include "devices/mmm.h"
@@ -131,7 +131,7 @@ void gsys_init(void)
     lcd_contrast = 0;
     lcd_contrast_set(0);
     
-    //dial_init(); // led, switch
+    dial_init(); // led, switch
 
     //mmm_init(); // spi
     
@@ -187,6 +187,13 @@ void gsys_update(void)
     if ((timer_fcnt & 1) == 0) {
         rtc_get();
         menu_update();
+    }
+
+    if (dial_pressed)
+    {
+        dial_read();
+        helloworld(dial_buf);
+        helloworld("\n");
     }
 }
 
@@ -299,7 +306,9 @@ void ledbar_sel(unsigned char sel)
 
     ledbar_setpins(n);
 }
+// --------------------------------------------------------
 
+// pot ----------------------------------------------------
 /**
  * @brief 
  * 
@@ -356,8 +365,6 @@ void pot_set_speed(unsigned char adc_ch)
 
     timer_ccr_set(0, 0, ccr_val);
 }
-
-
 // --------------------------------------------------------
 
 
